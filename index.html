@@ -3,90 +3,66 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
-<title>包子 本周自训打卡</title>
+<title>包子 自训打卡</title>
 <link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap">
 <style>
 :root{
-  --bg:#f6f3ec;
-  --card:#ffffff;
-  --ink:#23211d;
-  --sub:#7a7466;
-  --line:#e8e2d5;
-  --accent:#2f6f5e;
-  --accent-soft:#e6efe9;
-  --done:#a9a396;
+  --bg:#f6f3ec;--card:#fff;--ink:#23211d;--sub:#7a7466;--line:#e8e2d5;
+  --accent:#2f6f5e;--accent-soft:#e6efe9;--done:#a9a396;--skip:#b4785f;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
 html,body{margin:0;padding:0;}
 body{
-  background:var(--bg);
-  color:var(--ink);
+  background:var(--bg);color:var(--ink);
   font-family:"Noto Sans SC","PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;
-  font-size:15px;
-  line-height:1.55;
-  padding-bottom:32px;
+  font-size:15px;line-height:1.55;padding-bottom:28px;
 }
 .wrap{max-width:560px;margin:0 auto;padding:0 14px;}
-header{
-  position:sticky;top:0;z-index:10;
-  background:rgba(246,243,236,.94);
-  backdrop-filter:blur(8px);
-  border-bottom:1px solid var(--line);
-}
-.hd{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 0 10px;}
+header{position:sticky;top:0;z-index:10;background:rgba(246,243,236,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);}
+.hd{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 0 8px;}
 .hd h1{font-size:17px;font-weight:700;margin:0;letter-spacing:.5px;}
 .hd .sub{font-size:12px;color:var(--sub);margin-top:2px;}
 .ring{flex:0 0 auto;width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--accent-soft);color:var(--accent);font-size:13px;font-weight:700;}
-.bar{height:3px;background:var(--line);border-radius:3px;margin-bottom:14px;overflow:hidden;}
+.bar{height:3px;background:var(--line);border-radius:3px;margin-bottom:12px;overflow:hidden;}
 .bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .25s;}
-.day{
-  background:var(--card);
-  border:1px solid var(--line);
-  border-radius:16px;
-  padding:16px 14px 10px;
-  margin:14px 0;
-  box-shadow:0 1px 0 rgba(0,0,0,.02);
-}
-.day-top{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:4px;}
+.day{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 14px 8px;margin:14px 0;box-shadow:0 1px 0 rgba(0,0,0,.02);}
+.day-top{display:flex;align-items:baseline;justify-content:space-between;gap:8px;}
 .day-top h2{font-size:16px;margin:0;font-weight:700;}
-.day-top .date{font-size:12px;color:var(--sub);}
 .day-top .cnt{font-size:12px;color:var(--accent);font-weight:500;white-space:nowrap;}
-.tagline{font-size:12px;color:var(--sub);margin:0 0 10px;}
-.sec{margin:12px 0 2px;}
-.sec-title{
-  display:flex;align-items:center;gap:8px;
-  font-size:12px;font-weight:700;color:var(--accent);
-  letter-spacing:1px;margin-bottom:6px;
-}
+.tagline{font-size:12px;color:var(--sub);margin:4px 0 6px;}
+.sec{margin:10px 0 2px;}
+.sec-title{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:700;color:var(--accent);letter-spacing:1px;margin-bottom:4px;}
 .sec-title:before{content:"";display:inline-block;width:3px;height:12px;background:var(--accent);border-radius:2px;}
-.item{
-  display:flex;align-items:flex-start;gap:10px;
-  padding:9px 2px;
-  border-bottom:1px dashed var(--line);
-  cursor:pointer;
-}
-.item:last-child{border-bottom:none;}
-.box{
-  flex:0 0 auto;width:20px;height:20px;border-radius:6px;
-  border:1.5px solid #cfc8b8;background:#fff;
-  display:flex;align-items:center;justify-content:center;
-  margin-top:1px;transition:.15s;
-}
-.box svg{width:11px;height:11px;opacity:0;transform:scale(.7);transition:.15s;}
-.item .txt{flex:1 1 auto;font-size:14px;color:var(--ink);}
+.row{border-bottom:1px dashed var(--line);padding:8px 0 6px;}
+.row:last-child{border-bottom:none;}
+.item{display:flex;align-items:flex-start;gap:10px;cursor:pointer;}
+.cbox{flex:0 0 auto;width:20px;height:20px;border-radius:6px;border:1.5px solid #cfc8b8;background:#fff;display:flex;align-items:center;justify-content:center;margin-top:2px;transition:.15s;}
+.cbox svg{width:11px;height:11px;opacity:0;transform:scale(.7);transition:.15s;}
+.item .txt{flex:1 1 auto;font-size:14px;}
 .item .note{display:block;font-size:12px;color:var(--sub);margin-top:2px;}
-.item.on .box{background:var(--accent);border-color:var(--accent);}
-.item.on .box svg{opacity:1;transform:scale(1);}
-.item.on .txt{color:var(--done);text-decoration:line-through;text-decoration-color:#d9d3c4;}
-.item.on .note{color:var(--done);}
-.actions{display:flex;gap:10px;margin:18px 0 6px;}
-.btn{
-  flex:1;appearance:none;border:1px solid var(--line);background:#fff;color:var(--ink);
-  border-radius:12px;padding:11px 0;font-size:13px;font-family:inherit;cursor:pointer;
+.xbtn{flex:0 0 auto;width:26px;height:26px;border-radius:50%;border:1px solid var(--line);background:#fff;color:#bdb5a4;font-size:13px;line-height:1;display:flex;align-items:center;justify-content:center;margin-top:0;cursor:pointer;font-family:inherit;}
+.xbtn.on{background:#f4ece7;border-color:#e2cabf;color:var(--skip);}
+.row.done .cbox{background:var(--accent);border-color:var(--accent);}
+.row.done .cbox svg{opacity:1;transform:scale(1);}
+.row.done .txt{color:var(--done);text-decoration:line-through;text-decoration-color:#d9d3c4;}
+.row.done .note{color:var(--done);}
+.row.skip .txt{color:var(--skip);}
+.row.skip .note{color:var(--skip);}
+.inputbox{display:none;margin:6px 0 2px 30px;}
+.inputbox.show{display:block;}
+.inputbox textarea{
+  width:100%;min-height:44px;resize:vertical;border:1px solid var(--line);border-radius:10px;
+  padding:8px 10px;font-size:13px;font-family:inherit;color:var(--ink);background:#fcfaf6;line-height:1.5;
 }
+.inputbox textarea:focus{outline:none;border-color:var(--accent);}
+.actions{display:flex;gap:10px;margin:16px 0 6px;}
+.btn{flex:1;appearance:none;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:12px;padding:11px 0;font-size:13px;font-family:inherit;cursor:pointer;}
 .btn.main{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:500;}
 .btn:active{transform:scale(.985);}
-footer{text-align:center;color:var(--sub);font-size:11px;margin-top:18px;}
+.summary{display:none;margin:10px 0 0;}
+.summary.show{display:block;}
+.summary textarea{width:100%;min-height:190px;border:1px solid var(--line);border-radius:12px;padding:10px;font-size:12px;line-height:1.6;font-family:inherit;background:#fff;color:var(--ink);}
+footer{text-align:center;color:var(--sub);font-size:11px;margin-top:14px;line-height:1.7;}
 </style>
 </head>
 <body>
@@ -95,8 +71,8 @@ footer{text-align:center;color:var(--sub);font-size:11px;margin-top:18px;}
   <div class="wrap">
     <div class="hd">
       <div>
-        <h1>包子 本周自训</h1>
-        <div class="sub">12/16 - 12/20　髋为主　每次 20 分钟有氧</div>
+        <h1>包子 自训打卡</h1>
+        <div class="sub">三次主线 ＋ 一次可选加练　髋为主　每次 20 分钟有氧</div>
       </div>
       <div class="ring" id="ring">0%</div>
     </div>
@@ -108,24 +84,20 @@ footer{text-align:center;color:var(--sub);font-size:11px;margin-top:18px;}
 
 <div class="wrap">
   <div class="actions">
-    <button class="btn" id="reset">重置本周</button>
-    <button class="btn main" id="scrollTop">回到顶部</button>
+    <button class="btn" id="reset">重置</button>
+    <button class="btn main" id="gen">生成打卡小结</button>
   </div>
-  <footer>点一下打勾，勾完自动保存，下次打开还在</footer>
+  <div class="summary" id="summary">
+    <textarea id="out" readonly></textarea>
+  </div>
+  <footer>点左边方框代表做到，点右边叉代表做不了或没器械<br>打叉后可以在下面写原因，勾选会自动保存</footer>
 </div>
 
 <script>
-/* ===== 训练数据 ===== */
 var PLAN = [
   {
-    id:"A", date:"周二 12/16", title:"髋灵活 ＋ 髋稳定", tag:"髋为主线，核心加量，最后 20 分钟有氧",
+    id:"A", title:"第一次　髋灵活 ＋ 髋稳定", tag:"髋为主线，核心加量，最后 20 分钟有氧",
     sections:[
-      {name:"热身", items:[
-        {t:"椭圆机 5 分钟"},
-        {t:"木棍肩绕", n:"前后各 10 次"},
-        {t:"90/90 转髋", n:"每边 8 次"},
-        {t:"站姿髋绕环", n:"每边 8 次"}
-      ]},
       {name:"髋灵活", items:[
         {t:"青蛙趴", n:"静态 10 秒 ＋ 前后移动 10 次"},
         {t:"青蛙趴抬腿", n:"每侧 10 次"},
@@ -147,32 +119,21 @@ var PLAN = [
       ]},
       {name:"有氧", items:[
         {t:"有氧 20 分钟", n:"心率 120 到 140，游泳、椭圆或爬坡走"}
-      ]},
-      {name:"收尾", items:[
-        {t:"泡沫轴大腿后侧", n:"每侧 1 分钟，右侧必做"},
-        {t:"4 字梨状肌", n:"30 秒"},
-        {t:"内收肌蝴蝶式", n:"30 秒"}
       ]}
     ]
   },
   {
-    id:"B", date:"周四 12/18", title:"髋主导力量", tag:"全部用练过的重量，哑铃硬拉不用杠铃",
+    id:"B", title:"第二次　髋主导力量", tag:"重量按下面给的走，不用杠铃",
     sections:[
-      {name:"热身", items:[
-        {t:"椭圆机 5 分钟"},
-        {t:"木棍肩绕", n:"前后各 10 次"},
-        {t:"90/90 转髋", n:"每边 8 次"},
-        {t:"徒手臀桥", n:"15 次 2 组，顶端停 1 秒"}
-      ]},
       {name:"髋主导力量", items:[
-        {t:"绳索髋铰链 7.5kg", n:"10 次 2 组，绳从胯下穿过，先往后坐再顶髋站直"},
-        {t:"绳索髋铰链 10kg", n:"10 次 2 组"},
-        {t:"哑铃高脚杯深蹲 15kg", n:"12 次 2 组，慢下，膝盖不内扣，左侧不先沉"},
-        {t:"单侧分腿硬拉 3kg", n:"每侧 10 次 2 组，左边先做，下放慢 3 秒"},
+        {t:"绳索髋铰链 5kg", n:"10 次 2 组，绳从胯下穿过，先往后坐再顶髋站直"},
+        {t:"绳索髋铰链 7.5kg", n:"10 次 2 组"},
+        {t:"哑铃高脚杯深蹲 5kg", n:"12 次 4 组，慢下，膝盖不内扣，左侧不先沉"},
+        {t:"单侧分腿硬拉 2.5kg", n:"每侧 10 次 2 组，2.5 到 4kg 都行，左边先做，下放慢 3 秒"},
         {t:"单腿臀桥", n:"每侧 10 次 2 组，左边先做，右侧减 2 到 3kg"},
         {t:"坐姿髋外展机 20kg", n:"12 次 2 组，没有器械改站姿绳索每侧 5kg 12 次 2 组"},
-        {t:"哑铃硬拉 每边 7.5kg", n:"8 次 3 组，哑铃放身体两侧，背保持平"},
-        {t:"哑铃硬拉 每边 10kg", n:"8 次 2 组，稳了再加"}
+        {t:"哑铃硬拉 每边 2.5kg", n:"8 次 3 组，哑铃放身体两侧，背保持平"},
+        {t:"哑铃硬拉 每边 5kg", n:"8 次 2 组，稳了再加"}
       ]},
       {name:"核心", items:[
         {t:"Pallof 5kg", n:"每侧 10 次，2 组"},
@@ -181,22 +142,12 @@ var PLAN = [
       ]},
       {name:"有氧", items:[
         {t:"有氧 20 分钟", n:"心率 120 到 140"}
-      ]},
-      {name:"收尾", items:[
-        {t:"泡沫轴大腿后侧", n:"60 秒"},
-        {t:"髋屈肌半跪", n:"30 秒"},
-        {t:"腘绳坐姿单腿", n:"30 秒"}
       ]}
     ]
   },
   {
-    id:"C", date:"周六 12/20", title:"髋 ＋ 核心 ＋ 上肢维持", tag:"上肢只留维持量，核心继续 4 组",
+    id:"C", title:"第三次　髋 ＋ 核心 ＋ 上肢维持", tag:"所有哑铃动作每边不超过 5kg",
     sections:[
-      {name:"热身", items:[
-        {t:"椭圆机 5 分钟"},
-        {t:"猫牛", n:"10 次"},
-        {t:"坐姿胸椎旋转", n:"每边 8 次"}
-      ]},
       {name:"髋", items:[
         {t:"青蛙趴", n:"前后移动 10 次 ＋ 抬腿每侧 10 次"},
         {t:"直腿跨越", n:"每侧 10 次，2 组"},
@@ -205,30 +156,25 @@ var PLAN = [
         {t:"单腿站立", n:"睁眼 30 秒，2 组"}
       ]},
       {name:"上肢维持", items:[
-        {t:"哑铃卧推 7.5kg", n:"8 次 2 组"},
+        {t:"哑铃卧推 每边 5kg", n:"8 次 2 组，肩不耸，直上直下"},
         {t:"坐姿划船 12kg", n:"10 次 2 组"},
         {t:"面拉 10kg", n:"12 次 2 组"}
       ]},
       {name:"握力", items:[
-        {t:"农夫走", n:"每手 10kg 30 米 2 趟，或悬垂 20 秒 2 组"}
+        {t:"农夫走 每手 5kg", n:"30 米 2 趟，或悬垂 20 秒 2 组"}
       ]},
       {name:"核心", items:[
         {t:"鸟狗", n:"每侧 8 次，4 组"},
         {t:"死虫", n:"每侧 10 次，4 组"},
-        {t:"站姿绳索伐木 11kg", n:"每侧 12 次，2 组"}
+        {t:"站姿绳索伐木 5kg", n:"每侧 12 次，2 组"}
       ]},
       {name:"有氧", items:[
         {t:"有氧 20 分钟", n:"心率 120 到 140"}
-      ]},
-      {name:"收尾", items:[
-        {t:"门框胸肌", n:"每侧 30 秒，右侧多停 10 秒"},
-        {t:"髋屈肌拉伸", n:"30 秒"},
-        {t:"4 字拉伸", n:"30 秒"}
       ]}
     ]
   },
   {
-    id:"D", date:"机动日 12/17 或 12/19", title:"髋灵活 ＋ 有氧", tag:"能游泳就游泳，时间不够就只做这一节",
+    id:"D", title:"加练（可选）　髋灵活 ＋ 有氧", tag:"有时间再做，能游泳就游泳",
     sections:[
       {name:"髋灵活两轮", items:[
         {t:"90/90 转髋", n:"每边 8 次，两轮"},
@@ -242,46 +188,53 @@ var PLAN = [
   }
 ];
 
-/* ===== 打卡状态 ===== */
-var KEY = "bao_self_1216_v1";
-var state = {};
-try { state = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) { state = {}; }
-function save(){ try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
+var KEY = "bao_self_1216_v2";
+var state = {}, notes = {};
+try {
+  var raw = JSON.parse(localStorage.getItem(KEY) || "{}");
+  state = raw.state || {}; notes = raw.notes || {};
+} catch (e) { state = {}; notes = {}; }
+function save(){
+  try { localStorage.setItem(KEY, JSON.stringify({state:state, notes:notes})); } catch (e) {}
+}
 
 function build(){
-  var app = document.getElementById("app");
   var html = "";
   PLAN.forEach(function(day){
     html += '<div class="day" data-day="' + day.id + '">';
     html += '<div class="day-top"><h2><span>' + day.title + '</span></h2><span class="cnt" data-cnt="' + day.id + '">0/0</span></div>';
-    html += '<div class="date" style="font-size:12px;color:#7a7466;margin:-2px 0 4px;">' + day.date + '</div>';
     html += '<p class="tagline">' + day.tag + '</p>';
     day.sections.forEach(function(sec, si){
-      html += '<div class="sec">';
-      html += '<div class="sec-title"><span>' + sec.name + '</span></div>';
+      html += '<div class="sec"><div class="sec-title"><span>' + sec.name + '</span></div>';
       sec.items.forEach(function(it, ii){
         var key = day.id + "-" + si + "-" + ii;
-        var on = state[key] ? " on" : "";
-        html += '<div class="item' + on + '" data-key="' + key + '">';
-        html += '<span class="box"><svg viewBox="0 0 24 24" fill="none"><path d="M4 12.5l5 5L20 6" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>';
-        html += '<span class="txt">' + it.t + (it.n ? '<span class="note">' + it.n + '</span>' : '') + '</span>';
+        var st = state[key] || "";
+        html += '<div class="row ' + st + '" data-key="' + key + '">';
+        html += '<div class="item" data-act="done">';
+        html += '<span class="cbox"><svg viewBox="0 0 24 24" fill="none"><path d="M4 12.5l5 5L20 6" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>';
+        html += '<span class="txt">' + it.t + '<span class="note">' + it.n + '</span></span>';
+        html += '<span class="xbtn' + (st === "skip" ? " on" : "") + '" data-act="skip">✕</span>';
+        html += '</div>';
+        html += '<div class="inputbox' + (st === "skip" ? " show" : "") + '"><textarea data-note="' + key + '" placeholder="写一下原因，例如没有这个器械">' + (notes[key] || "") + '</textarea></div>';
         html += '</div>';
       });
       html += '</div>';
     });
     html += '</div>';
   });
-  app.innerHTML = html;
+  document.getElementById("app").innerHTML = html;
 }
 
 function counts(){
-  var total = 0, done = 0;
+  var total = 0, done = 0, skip = 0;
   PLAN.forEach(function(day){
     var t = 0, d = 0;
     day.sections.forEach(function(sec, si){
       sec.items.forEach(function(it, ii){
         t++;
-        if (state[day.id + "-" + si + "-" + ii]) d++;
+        var s = state[day.id + "-" + si + "-" + ii];
+        if (s === "done") d++;
+        if (s === "skip") skip++;
       });
     });
     total += t; done += d;
@@ -291,26 +244,76 @@ function counts(){
   var pct = total ? Math.round(done / total * 100) : 0;
   document.getElementById("ring").textContent = pct + "%";
   document.getElementById("bar").style.width = pct + "%";
+  return {total:total, done:done, skip:skip};
 }
 
 document.getElementById("app").addEventListener("click", function(e){
-  var row = e.target.closest(".item");
+  var act = e.target.closest("[data-act]");
+  if (!act) return;
+  var row = e.target.closest(".row");
   if (!row) return;
   var key = row.getAttribute("data-key");
-  if (state[key]) { delete state[key]; row.classList.remove("on"); }
-  else { state[key] = 1; row.classList.add("on"); }
+  var box = row.querySelector(".inputbox");
+  var x = row.querySelector(".xbtn");
+  if (act.getAttribute("data-act") === "done"){
+    if (state[key] === "done") { delete state[key]; row.classList.remove("done"); }
+    else {
+      state[key] = "done";
+      row.classList.remove("skip"); row.classList.add("done"); x.classList.remove("on"); box.classList.remove("show");
+    }
+  }
+  if (act.getAttribute("data-act") === "skip"){
+    if (state[key] === "skip") {
+      delete state[key]; row.classList.remove("skip"); x.classList.remove("on"); box.classList.remove("show");
+    } else {
+      state[key] = "skip";
+      row.classList.remove("done"); row.classList.add("skip"); x.classList.add("on"); box.classList.add("show");
+      var ta = box.querySelector("textarea");
+      if (ta) ta.focus();
+    }
+  }
   save(); counts();
 });
 
-document.getElementById("reset").addEventListener("click", function(){
-  if (!confirm("把本周所有勾选都清掉？")) return;
-  state = {}; save();
-  Array.prototype.forEach.call(document.querySelectorAll(".item"), function(el){ el.classList.remove("on"); });
-  counts();
+document.getElementById("app").addEventListener("input", function(e){
+  var key = e.target.getAttribute("data-note");
+  if (!key) return;
+  notes[key] = e.target.value;
+  save();
 });
 
-document.getElementById("scrollTop").addEventListener("click", function(){
-  window.scrollTo({top:0, behavior:"smooth"});
+document.getElementById("gen").addEventListener("click", function(){
+  var lines = ["包子 自训打卡"];
+  PLAN.forEach(function(day){
+    var items = [];
+    day.sections.forEach(function(sec, si){
+      sec.items.forEach(function(it, ii){
+        var key = day.id + "-" + si + "-" + ii;
+        var s = state[key];
+        if (s === "done") items.push("做到：" + it.t);
+        else if (s === "skip") items.push("没做：" + it.t + "（" + (notes[key] || "未填原因") + "）");
+      });
+    });
+    if (items.length){
+      lines.push("");
+      lines.push(day.title);
+      items.forEach(function(l){ lines.push("- " + l); });
+    }
+  });
+  var c = counts();
+  lines.push("");
+  lines.push("合计做到 " + c.done + " 项，没做 " + c.skip + " 项");
+  var out = document.getElementById("out");
+  out.value = lines.join("\n");
+  document.getElementById("summary").classList.add("show");
+  out.scrollIntoView({behavior:"smooth", block:"center"});
+  if (navigator.clipboard) { navigator.clipboard.writeText(out.value).then(function(){}, function(){}); }
+});
+
+document.getElementById("reset").addEventListener("click", function(){
+  if (!confirm("把这次打卡的勾选和备注都清掉？")) return;
+  state = {}; notes = {}; save(); build(); counts();
+  document.getElementById("summary").classList.remove("show");
 });
 
 build();
