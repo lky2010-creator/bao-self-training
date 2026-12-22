@@ -4,10 +4,11 @@
 <meta charset='UTF-8'>
 <meta name='viewport' content='width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover'>
 <title>包子 自训打卡</title>
+<link rel='stylesheet' href='https://miaoda.feishu.cn/fonts/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap'>
 <style>
 :root{
   --bg:#f6f3ec;--card:#fff;--ink:#23211d;--sub:#7a7466;--line:#e8e2d5;
-  --accent:#2f6f5e;--accent-soft:#e6efe9;--done:#a9a396;--skip:#b4785f;
+  --accent:#2f6f5e;--accent-soft:#e6efe9;--done:#a9a396;--skip:#b4785f;--new:#b4785f;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
 html,body{margin:0;padding:0;}
@@ -28,23 +29,27 @@ header{position:sticky;top:0;z-index:10;background:rgba(246,243,236,.95);backdro
 .day-top{display:flex;align-items:baseline;justify-content:space-between;gap:8px;}
 .day-top h2{font-size:16px;margin:0;font-weight:700;}
 .day-top .cnt{font-size:12px;color:var(--accent);font-weight:500;white-space:nowrap;}
-.tagline{font-size:12px;color:var(--sub);margin:4px 0 6px;}
+.tagline{font-size:12px;color:var(--sub);margin:4px 0 6px;line-height:1.6;}
 .sec{margin:10px 0 2px;}
 .sec-title{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:700;color:var(--accent);letter-spacing:1px;margin-bottom:4px;}
 .sec-title:before{content:'';display:inline-block;width:3px;height:12px;background:var(--accent);border-radius:2px;}
 .row{border-bottom:1px dashed var(--line);padding:8px 0 6px;}
 .row:last-child{border-bottom:none;}
-.item{display:flex;align-items:flex-start;gap:10px;cursor:pointer;}
-.cbox{flex:0 0 auto;width:20px;height:20px;border-radius:6px;border:1.5px solid #cfc8b8;background:#fff;display:flex;align-items:center;justify-content:center;margin-top:2px;transition:.15s;}
+.item{display:flex;align-items:flex-start;gap:10px;}
+.cbox{flex:0 0 auto;width:20px;height:20px;border-radius:6px;border:1.5px solid #cfc8b8;background:#fff;display:flex;align-items:center;justify-content:center;margin-top:2px;transition:.15s;cursor:pointer;}
 .cbox svg{width:11px;height:11px;opacity:0;transform:scale(.7);transition:.15s;}
-.item .txt{flex:1 1 auto;font-size:14px;}
+.item .txt{flex:1 1 auto;font-size:14px;cursor:pointer;}
 .item .note{display:block;font-size:12px;color:var(--sub);margin-top:2px;}
+.item .eng{display:block;font-size:11.5px;color:#a49c8d;margin-top:1px;}
+.newtag{display:inline-block;font-size:10px;font-weight:500;color:#fff;background:var(--new);border-radius:4px;padding:0 4px;margin-left:4px;vertical-align:1px;}
+.copy{display:inline-block;margin-top:4px;font-family:inherit;font-size:11.5px;color:var(--accent);border:1px solid #cadfd6;background:#f4f9f6;border-radius:999px;padding:1px 9px;cursor:pointer;line-height:1.6;}
+.copy.on{color:#fff;background:var(--accent);border-color:var(--accent);}
 .xbtn{flex:0 0 auto;width:26px;height:26px;border-radius:50%;border:1px solid var(--line);background:#fff;color:#bdb5a4;font-size:13px;line-height:1;display:flex;align-items:center;justify-content:center;cursor:pointer;font-family:inherit;}
 .xbtn.on{background:#f4ece7;border-color:#e2cabf;color:var(--skip);}
 .row.done .cbox{background:var(--accent);border-color:var(--accent);}
 .row.done .cbox svg{opacity:1;transform:scale(1);}
 .row.done .txt{color:var(--done);text-decoration:line-through;text-decoration-color:#d9d3c4;}
-.row.done .note{color:var(--done);}
+.row.done .note,.row.done .eng{color:var(--done);}
 .row.skip .txt{color:var(--skip);}
 .row.skip .note{color:var(--skip);}
 .inputbox{display:none;margin:6px 0 2px 30px;}
@@ -68,7 +73,7 @@ footer{text-align:center;color:var(--sub);font-size:11px;margin-top:14px;line-he
     <div class='hd'>
       <div>
         <h1>包子 自训打卡</h1>
-        <div class='sub'>三次主线 ＋ 一次可选加练　髋为主　每次 20 分钟有氧</div>
+        <div class='sub'>三天循环　上肢、下肢、核心各配骨盆　每个动作 4 组　约 60 分钟</div>
       </div>
       <div class='ring' id='ring'>0%</div>
     </div>
@@ -88,95 +93,78 @@ footer{text-align:center;color:var(--sub);font-size:11px;margin-top:14px;line-he
     <button class='btn main' id='sync'>同步到飞书</button>
   </div>
   <p class='syncmsg' id='syncmsg'></p>
-  <footer>点左边方框代表做到，点右边叉代表做不了或没器械<br>打叉后可以在下面写原因，勾选会自动保存</footer>
+  <footer>点左边方框代表做到，点右边叉代表做不了或没器械<br>打叉后可以在下面写原因，勾选会自动保存<br><span style='color:#b4785f'>标「新」的是课上没做过的，点复制名称自己去搜示范</span></footer>
 </div>
 <script>
 var PLAN = [
-  {id:'A', title:'第一次　髋灵活 ＋ 髋稳定', tag:'髋为主线，核心加量，最后 20 分钟有氧',
+  {id:'A', title:'A日　上肢 ＋ 骨盆', tag:'热身 8 分钟 ＋ 主训 36 分钟 ＋ 有氧 20 分钟　主训两两交替做，做完一个接着下一个再回来。双侧动作每组 20 个，单侧每组 15 个，静态单侧 15 秒、双侧 20 秒。',
    sections:[
-    {name:'髋灵活', items:[
-      {t:'青蛙趴', n:'静态 10 秒 ＋ 前后移动 10 次'},
-      {t:'青蛙趴抬腿', n:'每侧 10 次'},
-      {t:'直腿跨越', n:'每侧 10 次，2 组'},
-      {t:'坐姿髋外旋', n:'每侧 10 次'},
-      {t:'侧卧弹力带髋外展', n:'每侧 10 次，2 组'},
-      {t:'站姿髋屈肌拉伸', n:'每侧 30 秒，2 组'}
+    {name:'热身', items:[
+      {t:'快走或椭圆', en:'', n:'5 分钟，微微出汗就行'},
+      {t:'靠墙站姿骨盆前后倾', en:'Standing Pelvic Tilt at Wall', n:'15 次，后腰压向墙面再放松，靠接触感判断有没有做对', isNew:true},
+      {t:'直腿跨越瑜伽砖', en:'Straight-Leg Over Yoga Brick', n:'每侧 10 次，2 组'},
+      {t:'90/90 转髋', en:'90/90 Hip Switch', n:'每侧 8 次，2 组'}
     ]},
-    {name:'髋稳定', items:[
-      {t:'跪姿弹力带后踢', n:'每侧 10 次，2 组'},
-      {t:'侧卧蚌式', n:'右 12 次 2 组，左 10 次 2 组，右边先做'},
-      {t:'单腿臀桥', n:'每侧 10 次 2 组，左边先做'},
-      {t:'单腿站立', n:'睁眼 30 秒 2 组，右侧多一组'}
+    {name:'上肢主训', items:[
+      {t:'坐姿划船', en:'Seated Cable Row', n:'4 组 × 20 个　双侧；拉到腹部前，回程慢'},
+      {t:'坐姿悍马机高位下拉', en:'Hammer Strength Pulldown', n:'4 组 × 15 个　每侧；先沉肩再拉'},
+      {t:'绳索面拉', en:'Cable Face Pull', n:'4 组 × 20 个　双侧；手肘打开，重量轻一些'},
+      {t:'肩胛前伸', en:'Scapular Protraction', n:'4 组 × 20 个　双侧；前锯肌，只动手肘不甩身体'}
     ]},
-    {name:'核心', items:[
-      {t:'鸟狗', n:'每侧 8 次，4 组'},
-      {t:'死虫', n:'每侧 10 次，4 组'},
-      {t:'侧平板', n:'每侧 30 秒，2 组'}
+    {name:'骨盆', items:[
+      {t:'单腿臀桥', en:'Single-Leg Glute Bridge', n:'4 组 × 15 个　每侧；骨盆左右保持水平，不塌一边'},
+      {t:'单腿站立', en:'Single-Leg Stand', n:'4 组 × 15 秒　每侧；静态，站住不动，骨盆不往一侧掉'}
     ]},
     {name:'有氧', items:[
-      {t:'有氧 20 分钟', n:'心率 120 到 140，游泳、椭圆或爬坡走'}
+      {t:'有氧 20 分钟', en:'', n:'爬坡走、椭圆、爬楼机任选，不跑步'}
     ]}
    ]},
-  {id:'B', title:'第二次　髋主导力量', tag:'重量按下面给的走，不用杠铃',
+  {id:'B', title:'B日　下肢 ＋ 骨盆', tag:'热身 8 分钟 ＋ 主训 36 分钟 ＋ 有氧 20 分钟　主训两两交替做。重量沿用现在那一档，不加重，靠次数和组数走。',
    sections:[
-    {name:'髋主导力量', items:[
-      {t:'绳索髋铰链 5kg', n:'10 次 2 组，绳从胯下穿过，先往后坐再顶髋站直'},
-      {t:'绳索髋铰链 7.5kg', n:'10 次 2 组'},
-      {t:'哑铃高脚杯深蹲 5kg', n:'12 次 4 组，慢下，膝盖不内扣，左侧不先沉'},
-      {t:'单侧分腿硬拉 2.5kg', n:'每侧 10 次 2 组，2.5 到 4kg 都行，左边先做，下放慢 3 秒'},
-      {t:'单腿臀桥', n:'每侧 10 次 2 组，左边先做，右侧减 2 到 3kg'},
-      {t:'坐姿髋外展机 20kg', n:'12 次 2 组，没有器械改站姿绳索每侧 5kg 12 次 2 组'},
-      {t:'哑铃硬拉 每边 2.5kg', n:'8 次 3 组，哑铃放身体两侧，背保持平'},
-      {t:'哑铃硬拉 每边 5kg', n:'8 次 2 组，稳了再加'}
+    {name:'热身', items:[
+      {t:'快走或椭圆', en:'', n:'5 分钟，微微出汗就行'},
+      {t:'靠墙站姿骨盆前后倾', en:'Standing Pelvic Tilt at Wall', n:'15 次，后腰压向墙面再放松', isNew:true},
+      {t:'直腿跨越瑜伽砖', en:'Straight-Leg Over Yoga Brick', n:'每侧 10 次，2 组'},
+      {t:'90/90 转髋', en:'90/90 Hip Switch', n:'每侧 8 次，2 组'}
     ]},
-    {name:'核心', items:[
-      {t:'Pallof 5kg', n:'每侧 10 次，2 组'},
-      {t:'死虫', n:'每侧 10 次，4 组'},
-      {t:'侧平板', n:'每侧 30 秒，2 组'}
+    {name:'下肢主训', items:[
+      {t:'高脚杯深蹲', en:'Goblet Squat', n:'4 组 × 20 个　双侧；现重量，下去慢，20 个太轻松才加一档'},
+      {t:'哑铃罗马尼亚硬拉', en:'Dumbbell Romanian Deadlift', n:'4 组 × 20 个　双侧；握力不够就减重或分组，别硬撑'},
+      {t:'腿举机', en:'Leg Press', n:'4 组 × 20 个　双腿；另加单腿 4 组 × 15 个每侧；单腿骨盆转得明显就先只做双腿'},
+      {t:'侧卧弹力带髋外展', en:'Side-Lying Band Hip Abduction', n:'4 组 × 15 个　每侧；顶端停 1 秒再放回'}
+    ]},
+    {name:'骨盆', items:[
+      {t:'单腿坐落椅子', en:'Single-Leg Sit-to-Stand', n:'4 组 × 15 个　每侧；下放数 3 秒，轻触椅面就起', isNew:true},
+      {t:'坐姿髋外展机', en:'Seated Hip Abduction Machine', n:'4 组 × 20 个　双侧；臀中肌耐力，别用惯性甩'}
     ]},
     {name:'有氧', items:[
-      {t:'有氧 20 分钟', n:'心率 120 到 140'}
+      {t:'有氧 20 分钟', en:'', n:'爬坡走、椭圆、爬楼机任选，不跑步'}
     ]}
    ]},
-  {id:'C', title:'第三次　髋 ＋ 核心 ＋ 上肢维持', tag:'所有哑铃动作每边不超过 5kg',
+  {id:'C', title:'C日　核心 ＋ 骨盆', tag:'热身 8 分钟 ＋ 主训 36 分钟 ＋ 有氧 20 分钟　这一天的核心都是静态保持，靠时间不靠次数。',
    sections:[
-    {name:'髋', items:[
-      {t:'青蛙趴', n:'前后移动 10 次 ＋ 抬腿每侧 10 次'},
-      {t:'直腿跨越', n:'每侧 10 次，2 组'},
-      {t:'蚌式', n:'右 12 次 2 组，左 10 次 2 组'},
-      {t:'侧卧直腿外展', n:'每侧 10 次'},
-      {t:'单腿站立', n:'睁眼 30 秒，2 组'}
+    {name:'热身', items:[
+      {t:'快走或椭圆', en:'', n:'5 分钟，微微出汗就行'},
+      {t:'靠墙站姿骨盆前后倾', en:'Standing Pelvic Tilt at Wall', n:'15 次，后腰压向墙面再放松', isNew:true},
+      {t:'直腿跨越瑜伽砖', en:'Straight-Leg Over Yoga Brick', n:'每侧 10 次，2 组'},
+      {t:'90/90 转髋', en:'90/90 Hip Switch', n:'每侧 8 次，2 组'}
     ]},
-    {name:'上肢维持', items:[
-      {t:'哑铃卧推 每边 5kg', n:'8 次 2 组，肩不耸，直上直下'},
-      {t:'坐姿划船 12kg', n:'10 次 2 组'},
-      {t:'面拉 10kg', n:'12 次 2 组'}
+    {name:'核心主训', items:[
+      {t:'死虫式手膝对抗', en:'Dead Bug Hand-Knee Press', n:'4 组 × 20 秒　静态，手膝互相顶住，腰贴地，一离地就停'},
+      {t:'鸟狗式', en:'Bird Dog Hold', n:'4 组 × 15 秒　每侧；静态，对侧手脚抬起定住，骨盆不跟着转'},
+      {t:'侧平板', en:'Side Plank', n:'4 组 × 15 秒　每侧；静态，先做膝支撑版本，身体一条线'},
+      {t:'反向平板', en:'Reverse Plank with Elevated Feet', n:'4 组 × 20 秒　静态，脚下垫椅子或踏板把腿抬高，臀夹紧保持一条直线'}
     ]},
-    {name:'握力', items:[
-      {t:'农夫走 每手 5kg', n:'30 米 2 趟，或悬垂 20 秒 2 组'}
-    ]},
-    {name:'核心', items:[
-      {t:'鸟狗', n:'每侧 8 次，4 组'},
-      {t:'死虫', n:'每侧 10 次，4 组'},
-      {t:'站姿绳索伐木 5kg', n:'每侧 12 次，2 组'}
+    {name:'骨盆', items:[
+      {t:'Pallof Press', en:'Pallof Press', n:'4 组 × 15 个　每侧；抗旋转，不追重量'},
+      {t:'静态熊爬', en:'Static Bear Crawl', n:'4 组 × 20 秒　静态，跪姿拳撑膝盖微离地，撑不住降到 10 到 15 秒', isNew:true}
     ]},
     {name:'有氧', items:[
-      {t:'有氧 20 分钟', n:'心率 120 到 140'}
-    ]}
-   ]},
-  {id:'D', title:'加练（可选）　髋灵活 ＋ 有氧', tag:'有时间再做，能游泳就游泳',
-   sections:[
-    {name:'髋灵活两轮', items:[
-      {t:'90/90 转髋', n:'每边 8 次，两轮'},
-      {t:'青蛙趴前后移动', n:'10 次，两轮'},
-      {t:'髋屈肌拉伸', n:'每侧 30 秒，两轮'}
-    ]},
-    {name:'有氧', items:[
-      {t:'有氧 20 分钟', n:'心率 120 到 140'}
+      {t:'有氧 20 分钟', en:'', n:'爬坡走、椭圆、爬楼机任选，不跑步'}
     ]}
    ]}
 ];
-var KEY = 'bao_self_1216_v2';
+var KEY = 'bao_self_1222_v1';
 var HOOK_KEY = 'bao_feishu_hook';
 var state = {}, notes = {};
 try {
@@ -211,9 +199,14 @@ function build(){
         var key = day.id + '-' + si + '-' + ii;
         var st = state[key] || '';
         html += '<div class=\'row ' + st + '\' data-key=\'' + key + '\'>';
-        html += '<div class=\'item\' data-act=\'done\'>';
-        html += '<span class=\'cbox\'><svg viewBox=\'0 0 24 24\' fill=\'none\'><path d=\'M4 12.5l5 5L20 6\' stroke=\'#fff\' stroke-width=\'3\' stroke-linecap=\'round\' stroke-linejoin=\'round\'/></svg></span>';
-        html += '<span class=\'txt\'>' + it.t + '<span class=\'note\'>' + it.n + '</span></span>';
+        html += '<div class=\'item\'>';
+        html += '<span class=\'cbox\' data-act=\'done\'><svg viewBox=\'0 0 24 24\' fill=\'none\'><path d=\'M4 12.5l5 5L20 6\' stroke=\'#fff\' stroke-width=\'3\' stroke-linecap=\'round\' stroke-linejoin=\'round\'/></svg></span>';
+        html += '<span class=\'txt\' data-act=\'done\'>' + it.t + (it.isNew ? '<span class=\'newtag\'>新</span>' : '') + '<span class=\'note\'>' + it.n + '</span>';
+        if (it.en) {
+          html += '<span class=\'eng\'>' + it.en + '</span>';
+          html += '<button class=\'copy\' data-act=\'copy\' data-copy=\'' + it.t + ' ' + it.en + '\'>复制名称</button>';
+        }
+        html += '</span>';
         html += '<span class=\'xbtn' + (st === 'skip' ? ' on' : '') + '\' data-act=\'skip\'>✕</span>';
         html += '</div>';
         html += '<div class=\'inputbox' + (st === 'skip' ? ' show' : '') + '\'><textarea data-note=\'' + key + '\' placeholder=\'写一下原因，例如没有这个器械\'>' + (notes[key] || '') + '</textarea></div>';
@@ -270,6 +263,17 @@ function buildText(){
   return lines.join('\n');
 }
 function msg(t){ document.getElementById('syncmsg').textContent = t || ''; }
+function copyText(text){
+  if (navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(text);
+  return new Promise(function(resolve, reject){
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      document.execCommand('copy'); document.body.removeChild(ta); resolve();
+    } catch (err) { reject(err); }
+  });
+}
 document.getElementById('app').addEventListener('click', function(e){
   var act = e.target.closest('[data-act]');
   if (!act) return;
@@ -278,6 +282,17 @@ document.getElementById('app').addEventListener('click', function(e){
   var key = row.getAttribute('data-key');
   var box = row.querySelector('.inputbox');
   var x = row.querySelector('.xbtn');
+  if (act.getAttribute('data-act') === 'copy'){
+    var btn = act;
+    copyText(btn.getAttribute('data-copy')).then(function(){
+      btn.classList.add('on'); btn.textContent = '已复制';
+      setTimeout(function(){ btn.textContent = '复制名称'; btn.classList.remove('on'); }, 1300);
+    }, function(){
+      btn.textContent = '复制失败，长按英文名';
+      setTimeout(function(){ btn.textContent = '复制名称'; }, 1600);
+    });
+    return;
+  }
   if (act.getAttribute('data-act') === 'done'){
     if (state[key] === 'done') { delete state[key]; row.classList.remove('done'); }
     else {
