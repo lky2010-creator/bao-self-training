@@ -1,58 +1,70 @@
 <!DOCTYPE html>
-<html lang='zh-CN'>
+<html lang="zh-CN">
 <head>
-<meta charset='UTF-8'>
-<meta name='viewport' content='width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover'>
-<title>包子 自训打卡</title>
-<link rel='stylesheet' href='https://miaoda.feishu.cn/fonts/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap'>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<title>包子 10 天自训打卡</title>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap">
 <style>
 :root{
   --bg:#f6f3ec;--card:#fff;--ink:#23211d;--sub:#7a7466;--line:#e8e2d5;
   --accent:#2f6f5e;--accent-soft:#e6efe9;--done:#a9a396;--skip:#b4785f;--new:#b4785f;
+  --warn-bg:#fff7ed;--warn-line:#ead2bd;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
 html,body{margin:0;padding:0;}
-body{
-  background:var(--bg);color:var(--ink);
-  font-family:'Noto Sans SC','PingFang SC','Hiragino Sans GB','Microsoft YaHei',system-ui,sans-serif;
-  font-size:15px;line-height:1.55;padding-bottom:28px;
-}
-.wrap{max-width:560px;margin:0 auto;padding:0 14px;}
-header{position:sticky;top:0;z-index:10;background:rgba(246,243,236,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);}
+body{background:var(--bg);color:var(--ink);font-family:'Noto Sans SC','PingFang SC','Hiragino Sans GB','Microsoft YaHei',system-ui,sans-serif;font-size:15px;line-height:1.55;padding-bottom:34px;}
+.wrap{max-width:580px;margin:0 auto;padding:0 14px;}
+header{position:sticky;top:0;z-index:20;background:rgba(246,243,236,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);}
 .hd{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 0 8px;}
-.hd h1{font-size:17px;font-weight:700;margin:0;letter-spacing:.5px;}
+.hd h1{font-size:17px;font-weight:700;margin:0;letter-spacing:.3px;}
 .hd .sub{font-size:12px;color:var(--sub);margin-top:2px;}
-.ring{flex:0 0 auto;width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--accent-soft);color:var(--accent);font-size:13px;font-weight:700;}
-.bar{height:3px;background:var(--line);border-radius:3px;margin-bottom:12px;overflow:hidden;}
+.ring{flex:0 0 auto;width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--accent-soft);color:var(--accent);font-size:13px;font-weight:700;}
+.bar{height:3px;background:var(--line);border-radius:3px;margin-bottom:9px;overflow:hidden;}
 .bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .25s;}
-.day{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 14px 8px;margin:14px 0;box-shadow:0 1px 0 rgba(0,0,0,.02);}
-.day-top{display:flex;align-items:baseline;justify-content:space-between;gap:8px;}
+.chips{display:flex;gap:7px;overflow-x:auto;padding:0 0 10px;scrollbar-width:none;}
+.chips::-webkit-scrollbar{display:none;}
+.chip{flex:0 0 auto;border:1px solid var(--line);background:#fff;color:var(--sub);border-radius:999px;padding:4px 10px;font-size:12px;font-family:inherit;cursor:pointer;}
+.chip.on{background:var(--accent);border-color:var(--accent);color:#fff;}
+.guide{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 14px;margin:14px 0 0;font-size:13px;color:var(--sub);}
+.guide summary{cursor:pointer;color:var(--ink);font-weight:700;font-size:14px;}
+.guide ul{margin:9px 0 2px;padding-left:20px;}
+.guide li{margin:5px 0;}
+.table-scroll{overflow-x:auto;margin-top:10px;}
+table{border-collapse:collapse;width:100%;font-size:12.5px;min-width:420px;}
+th,td{border-bottom:1px solid var(--line);padding:7px 6px;text-align:left;vertical-align:top;}
+th{color:var(--accent);font-weight:700;}
+.day{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 14px 8px;margin:14px 0;box-shadow:0 1px 0 rgba(0,0,0,.02);scroll-margin-top:118px;}
+.day-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;}
 .day-top h2{font-size:16px;margin:0;font-weight:700;}
-.day-top .cnt{font-size:12px;color:var(--accent);font-weight:500;white-space:nowrap;}
-.tagline{font-size:12px;color:var(--sub);margin:4px 0 6px;line-height:1.6;}
-.sec{margin:10px 0 2px;}
-.sec-title{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:700;color:var(--accent);letter-spacing:1px;margin-bottom:4px;}
-.sec-title:before{content:'';display:inline-block;width:3px;height:12px;background:var(--accent);border-radius:2px;}
-.row{border-bottom:1px dashed var(--line);padding:8px 0 6px;}
+.day-top .cnt{font-size:12px;color:var(--accent);font-weight:500;white-space:nowrap;padding-top:3px;}
+.tagline{font-size:12.5px;color:var(--sub);margin:5px 0 7px;line-height:1.6;}
+.daynote{background:var(--warn-bg);border:1px solid var(--warn-line);border-radius:10px;padding:8px 10px;font-size:12.5px;color:#7a5538;margin:8px 0 2px;}
+.feedback{background:var(--accent-soft);border-radius:10px;padding:9px 11px;font-size:12.5px;color:#28584c;margin:10px 0 4px;}
+.sec{margin:11px 0 2px;}
+.sec-title{font-size:12px;font-weight:700;color:var(--accent);letter-spacing:.8px;margin-bottom:4px;}
+.sec-note{font-size:12px;color:var(--sub);background:#faf8f2;border-left:3px solid #d6cdbb;padding:7px 9px;border-radius:0 8px 8px 0;margin:6px 0;}
+.row{border-bottom:1px dashed var(--line);padding:8px 0 7px;}
 .row:last-child{border-bottom:none;}
 .item{display:flex;align-items:flex-start;gap:10px;}
-.cbox{flex:0 0 auto;width:20px;height:20px;border-radius:6px;border:1.5px solid #cfc8b8;background:#fff;display:flex;align-items:center;justify-content:center;margin-top:2px;transition:.15s;cursor:pointer;}
+.cbox{flex:0 0 auto;width:21px;height:21px;border-radius:6px;border:1.5px solid #cfc8b8;background:#fff;display:flex;align-items:center;justify-content:center;margin-top:2px;transition:.15s;cursor:pointer;}
 .cbox svg{width:11px;height:11px;opacity:0;transform:scale(.7);transition:.15s;}
 .item .txt{flex:1 1 auto;font-size:14px;cursor:pointer;}
-.item .note{display:block;font-size:12px;color:var(--sub);margin-top:2px;}
-.item .eng{display:block;font-size:11.5px;color:#a49c8d;margin-top:1px;}
-.newtag{display:inline-block;font-size:10px;font-weight:500;color:#fff;background:var(--new);border-radius:4px;padding:0 4px;margin-left:4px;vertical-align:1px;}
-.copy{display:inline-block;margin-top:4px;font-family:inherit;font-size:11.5px;color:var(--accent);border:1px solid #cadfd6;background:#f4f9f6;border-radius:999px;padding:1px 9px;cursor:pointer;line-height:1.6;}
+.dose{display:block;font-weight:700;color:var(--ink);font-size:12.5px;margin-top:1px;}
+.note{display:block;font-size:12.5px;color:var(--sub);margin-top:2px;}
+.eng{display:block;font-size:11.5px;color:#a49c8d;margin-top:2px;}
+.copy{display:inline-block;margin-top:5px;font-family:inherit;font-size:11.5px;color:var(--accent);border:1px solid #cadfd6;background:#f4f9f6;border-radius:999px;padding:1px 9px;cursor:pointer;line-height:1.6;}
 .copy.on{color:#fff;background:var(--accent);border-color:var(--accent);}
-.xbtn{flex:0 0 auto;width:26px;height:26px;border-radius:50%;border:1px solid var(--line);background:#fff;color:#bdb5a4;font-size:13px;line-height:1;display:flex;align-items:center;justify-content:center;cursor:pointer;font-family:inherit;}
+.xbtn{flex:0 0 auto;width:27px;height:27px;border-radius:50%;border:1px solid var(--line);background:#fff;color:#bdb5a4;font-size:13px;line-height:1;display:flex;align-items:center;justify-content:center;cursor:pointer;font-family:inherit;}
 .xbtn.on{background:#f4ece7;border-color:#e2cabf;color:var(--skip);}
 .row.done .cbox{background:var(--accent);border-color:var(--accent);}
 .row.done .cbox svg{opacity:1;transform:scale(1);}
-.row.done .txt{color:var(--done);text-decoration:line-through;text-decoration-color:#d9d3c4;}
-.row.done .note,.row.done .eng{color:var(--done);}
-.row.skip .txt{color:var(--skip);}
+.row.done .txt{color:var(--done);}
+.row.done .name-line{text-decoration:line-through;text-decoration-color:#d9d3c4;}
+.row.done .note,.row.done .eng,.row.done .dose{color:var(--done);}
+.row.skip .name-line,.row.skip .dose{color:var(--skip);}
 .row.skip .note{color:var(--skip);}
-.inputbox{display:none;margin:6px 0 2px 30px;}
+.inputbox{display:none;margin:6px 0 2px 31px;}
 .inputbox.show{display:block;}
 .inputbox textarea{width:100%;min-height:44px;resize:vertical;border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:13px;font-family:inherit;color:var(--ink);background:#fcfaf6;line-height:1.5;}
 .inputbox textarea:focus{outline:none;border-color:var(--accent);}
@@ -63,114 +75,252 @@ header{position:sticky;top:0;z-index:10;background:rgba(246,243,236,.95);backdro
 .syncmsg{font-size:12px;color:var(--sub);min-height:18px;margin:2px 0 0;text-align:center;}
 .summary{display:none;margin:10px 0 0;}
 .summary.show{display:block;}
-.summary textarea{width:100%;min-height:190px;border:1px solid var(--line);border-radius:12px;padding:10px;font-size:12px;line-height:1.6;font-family:inherit;background:#fff;color:var(--ink);}
+.summary textarea{width:100%;min-height:210px;border:1px solid var(--line);border-radius:12px;padding:10px;font-size:12px;line-height:1.6;font-family:inherit;background:#fff;color:var(--ink);}
 footer{text-align:center;color:var(--sub);font-size:11px;margin-top:14px;line-height:1.7;}
+.gate{position:fixed;inset:0;z-index:100;background:rgba(35,33,29,.42);display:flex;align-items:center;justify-content:center;padding:24px;}
+.gate.hidden{display:none;}
+.gate-card{width:100%;max-width:360px;background:#fff;border-radius:18px;padding:22px 20px;box-shadow:0 18px 50px rgba(0,0,0,.18);}
+.gate-card h2{margin:0 0 5px;font-size:18px;}
+.gate-card p{margin:0 0 15px;color:var(--sub);font-size:13px;}
+.gate-card input{width:100%;border:1px solid var(--line);border-radius:12px;padding:12px 13px;font-size:15px;font-family:inherit;}
+.gate-card input:focus{outline:none;border-color:var(--accent);}
+.gate-card button{width:100%;margin-top:11px;border:0;border-radius:12px;padding:12px 0;background:var(--accent);color:#fff;font-family:inherit;font-size:14px;font-weight:700;cursor:pointer;}
+.gate-err{min-height:18px;color:#b34d36;font-size:12px;margin-top:8px;}
 </style>
 </head>
 <body>
+<div id="gate" class="gate">
+  <form class="gate-card" id="gateForm">
+    <h2>包子打卡页</h2>
+    <p>请输入教练提供的访问密码。</p>
+    <input id="gatePwd" type="password" autocomplete="current-password" placeholder="访问密码" required>
+    <button type="submit">进入</button>
+    <div class="gate-err" id="gateErr"></div>
+  </form>
+</div>
+
 <header>
-  <div class='wrap'>
-    <div class='hd'>
+  <div class="wrap">
+    <div class="hd">
       <div>
-        <h1>包子 自训打卡</h1>
-        <div class='sub'>三天循环　上肢、下肢、核心各配骨盆　每个动作 4 组　约 60 分钟</div>
+        <h1>包子 10 天自训打卡</h1>
+        <div class="sub">A 上肢 · B 核心 · C 下肢 · D 全身功能｜每次约 60～70 分钟</div>
       </div>
-      <div class='ring' id='ring'>0%</div>
+      <div class="ring" id="ring">0%</div>
     </div>
-    <div class='bar'><i id='bar'></i></div>
+    <div class="bar"><i id="bar"></i></div>
+    <nav class="chips" id="chips" aria-label="选择训练日"></nav>
   </div>
 </header>
-<div class='wrap' id='app'></div>
-<div class='wrap'>
-  <div class='actions'>
-    <button class='btn' id='reset'>重置</button>
-    <button class='btn main' id='gen'>生成打卡小结</button>
-  </div>
-  <div class='summary' id='summary'>
-    <textarea id='out' readonly></textarea>
-  </div>
-  <div class='actions'>
-    <button class='btn main' id='sync'>同步到飞书</button>
-  </div>
-  <p class='syncmsg' id='syncmsg'></p>
-  <footer>点左边方框代表做到，点右边叉代表做不了或没器械<br>打叉后可以在下面写原因，勾选会自动保存<br><span style='color:#b4785f'>标「新」的是课上没做过的，点复制名称自己去搜示范</span></footer>
+
+<div class="wrap">
+  <details class="guide">
+    <summary>训练规则与居家替换</summary>
+    <ul>
+      <li>热身 12～15 分钟，主练约 45 分钟，放松 7 分钟。时间紧时，至少保留 90/90 呼吸、骨盆前后倾、偏重心臀桥和扶墙单腿顶墙。</li>
+      <li>重量选轻一点。按表完成后还能稳稳再做约 3 次较合适；动作顺了再加次数或重量。</li>
+      <li>发力约 1～2 秒，回程约 2 秒。写“每侧”的动作先左后右，两侧次数相同。</li>
+      <li>当天明显酸痛或疲劳影响动作时插入休息日，后面顺延。出现麻木、放射痛、关节锐痛或疼痛加重，停止相关动作并告诉教练。</li>
+    </ul>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>健身房动作</th><th>居家替换</th></tr></thead>
+        <tbody>
+          <tr><td>高位下拉、坐姿划船</td><td>可靠固定点弹力带下拉，或俯卧 W 字下拉；划船可用装书背包做俯身划船。</td></tr>
+          <tr><td>推胸、肩推、反向飞鸟</td><td>上斜俯卧撑、坐姿水瓶肩推、俯身徒手反向飞鸟。</td></tr>
+          <tr><td>绳索前推、帕洛夫推、伐木</td><td>弹力带固定在可靠位置；没有器械时做高台交替触肩、徒手斜拉路线。</td></tr>
+          <tr><td>单腿臀推、腿弯举、髋外展</td><td>地面单腿臀桥、扶椅站姿单腿弯举、侧卧蚌式开合。</td></tr>
+          <tr><td>箭步蹲、腿举、保加利亚蹲</td><td>扶椅后撤箭步蹲、椅子深蹲、扶椅原地分腿蹲。</td></tr>
+          <tr><td>哑铃负重动作</td><td>轻背包、水瓶或其他易握持的轻负重替代。</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </details>
 </div>
+
+<div class="wrap" id="app"></div>
+
+<div class="wrap">
+  <div class="actions">
+    <button class="btn" id="reset">重置本次打卡</button>
+    <button class="btn main" id="gen">生成打卡小结</button>
+  </div>
+  <div class="summary" id="summary">
+    <textarea id="out" readonly></textarea>
+  </div>
+  <div class="actions">
+    <button class="btn main" id="sync">同步到飞书</button>
+  </div>
+  <p class="syncmsg" id="syncmsg"></p>
+  <footer>点左边方框代表做到，点右边 ✕ 代表没做或没有器械<br>打叉后可以写原因，勾选会自动保存在本机</footer>
+</div>
+
 <script>
-var PLAN = [
-  {id:'A', title:'A日　上肢 ＋ 骨盆', tag:'热身 8 分钟 ＋ 主训 36 分钟 ＋ 有氧 20 分钟　主训两两交替做，做完一个接着下一个再回来。双侧动作每组 20 个，单侧每组 15 个，静态单侧 15 秒、双侧 20 秒。',
-   sections:[
-    {name:'热身', items:[
-      {t:'快走或椭圆', en:'', n:'5 分钟，微微出汗就行'},
-      {t:'靠墙站姿骨盆前后倾', en:'Standing Pelvic Tilt at Wall', n:'15 次，后腰压向墙面再放松，靠接触感判断有没有做对', isNew:true},
-      {t:'直腿跨越瑜伽砖', en:'Straight-Leg Over Yoga Brick', n:'每侧 10 次，2 组'},
-      {t:'90/90 转髋', en:'90/90 Hip Switch', n:'每侧 8 次，2 组'}
-    ]},
-    {name:'上肢主训', items:[
-      {t:'坐姿划船', en:'Seated Cable Row', n:'4 组 × 20 个　双侧；拉到腹部前，回程慢'},
-      {t:'坐姿悍马机高位下拉', en:'Hammer Strength Pulldown', n:'4 组 × 15 个　每侧；先沉肩再拉'},
-      {t:'绳索面拉', en:'Cable Face Pull', n:'4 组 × 20 个　双侧；手肘打开，重量轻一些'},
-      {t:'肩胛前伸', en:'Scapular Protraction', n:'4 组 × 20 个　双侧；前锯肌，只动手肘不甩身体'}
-    ]},
-    {name:'骨盆', items:[
-      {t:'单腿臀桥', en:'Single-Leg Glute Bridge', n:'4 组 × 15 个　每侧；骨盆左右保持水平，不塌一边'},
-      {t:'单腿站立', en:'Single-Leg Stand', n:'4 组 × 15 秒　每侧；静态，站住不动，骨盆不往一侧掉'}
-    ]},
-    {name:'有氧', items:[
-      {t:'有氧 20 分钟', en:'', n:'爬坡走、椭圆、爬楼机任选，不跑步'}
-    ]}
-   ]},
-  {id:'B', title:'B日　下肢 ＋ 骨盆', tag:'热身 8 分钟 ＋ 主训 36 分钟 ＋ 有氧 20 分钟　主训两两交替做。重量沿用现在那一档，不加重，靠次数和组数走。',
-   sections:[
-    {name:'热身', items:[
-      {t:'快走或椭圆', en:'', n:'5 分钟，微微出汗就行'},
-      {t:'靠墙站姿骨盆前后倾', en:'Standing Pelvic Tilt at Wall', n:'15 次，后腰压向墙面再放松', isNew:true},
-      {t:'直腿跨越瑜伽砖', en:'Straight-Leg Over Yoga Brick', n:'每侧 10 次，2 组'},
-      {t:'90/90 转髋', en:'90/90 Hip Switch', n:'每侧 8 次，2 组'}
-    ]},
-    {name:'下肢主训', items:[
-      {t:'高脚杯深蹲', en:'Goblet Squat', n:'4 组 × 20 个　双侧；现重量，下去慢，20 个太轻松才加一档'},
-      {t:'哑铃罗马尼亚硬拉', en:'Dumbbell Romanian Deadlift', n:'4 组 × 20 个　双侧；握力不够就减重或分组，别硬撑'},
-      {t:'腿举机', en:'Leg Press', n:'4 组 × 20 个　双腿；另加单腿 4 组 × 15 个每侧；单腿骨盆转得明显就先只做双腿'},
-      {t:'侧卧弹力带髋外展', en:'Side-Lying Band Hip Abduction', n:'4 组 × 15 个　每侧；顶端停 1 秒再放回'}
-    ]},
-    {name:'骨盆', items:[
-      {t:'单腿坐落椅子', en:'Single-Leg Sit-to-Stand', n:'4 组 × 15 个　每侧；下放数 3 秒，轻触椅面就起', isNew:true},
-      {t:'坐姿髋外展机', en:'Seated Hip Abduction Machine', n:'4 组 × 20 个　双侧；臀中肌耐力，别用惯性甩'}
-    ]},
-    {name:'有氧', items:[
-      {t:'有氧 20 分钟', en:'', n:'爬坡走、椭圆、爬楼机任选，不跑步'}
-    ]}
-   ]},
-  {id:'C', title:'C日　核心 ＋ 骨盆', tag:'热身 8 分钟 ＋ 主训 36 分钟 ＋ 有氧 20 分钟　这一天的核心都是静态保持，靠时间不靠次数。',
-   sections:[
-    {name:'热身', items:[
-      {t:'快走或椭圆', en:'', n:'5 分钟，微微出汗就行'},
-      {t:'靠墙站姿骨盆前后倾', en:'Standing Pelvic Tilt at Wall', n:'15 次，后腰压向墙面再放松', isNew:true},
-      {t:'直腿跨越瑜伽砖', en:'Straight-Leg Over Yoga Brick', n:'每侧 10 次，2 组'},
-      {t:'90/90 转髋', en:'90/90 Hip Switch', n:'每侧 8 次，2 组'}
-    ]},
-    {name:'核心主训', items:[
-      {t:'死虫式手膝对抗', en:'Dead Bug Hand-Knee Press', n:'4 组 × 20 秒　静态，手膝互相顶住，腰贴地，一离地就停'},
-      {t:'鸟狗式', en:'Bird Dog Hold', n:'4 组 × 15 秒　每侧；静态，对侧手脚抬起定住，骨盆不跟着转'},
-      {t:'侧平板', en:'Side Plank', n:'4 组 × 15 秒　每侧；静态，先做膝支撑版本，身体一条线'},
-      {t:'反向平板', en:'Reverse Plank with Elevated Feet', n:'4 组 × 20 秒　静态，脚下垫椅子或踏板把腿抬高，臀夹紧保持一条直线'}
-    ]},
-    {name:'骨盆', items:[
-      {t:'Pallof Press', en:'Pallof Press', n:'4 组 × 15 个　每侧；抗旋转，不追重量'},
-      {t:'静态熊爬', en:'Static Bear Crawl', n:'4 组 × 20 秒　静态，跪姿拳撑膝盖微离地，撑不住降到 10 到 15 秒', isNew:true}
-    ]},
-    {name:'有氧', items:[
-      {t:'有氧 20 分钟', en:'', n:'爬坡走、椭圆、爬楼机任选，不跑步'}
-    ]}
-   ]}
-];
-var KEY = 'bao_self_1222_v1';
+var AUTH_HASH = '25181bd7b011334eaee9bba94fc84c8cadc3ad24414fee84f84697c227d4f8e9';
+var AUTH_KEY = 'bao_self_1231_auth';
+var KEY = 'bao_self_1231_v1';
 var HOOK_KEY = 'bao_feishu_hook';
+
+function warmItems(){
+  return [
+    {t:'快走或单车', d:'2 分钟', n:'轻松起步，身体微微发热。'},
+    {t:'90/90 靠墙呼吸', en:'90/90 Wall Breathing', d:'6～8 个慢呼吸', n:'脚踩墙，髋膝约 90°。呼气时肋骨下沉，尾骨轻轻卷起再放回。'},
+    {t:'仰卧骨盆前后倾', en:'Supine Pelvic Tilt', d:'8～10 次', n:'呼气轻轻后倾，吸气回到中立，动作小而慢，不憋气。'},
+    {t:'死虫式脚跟点地', en:'Dead Bug Heel Taps', d:'每侧 6 次', n:'腰部保持贴地，脚跟慢速点地后收回；腰开始拱起就缩小幅度。'},
+    {t:'侧卧开书式', en:'Side-Lying Open Book', d:'每侧 6 次', n:'双膝夹毛巾，上方手臂带胸口打开；膝盖快要分开时慢慢回正。'},
+    {t:'半跪髋部前移', en:'Half-Kneeling Hip Shift', d:'每侧 8 次；左侧仍紧再轻做 4 次', n:'骨盆正对前方，小幅前移再回来，不塌腰。'},
+    {t:'侧卧髋外展', en:'Side-Lying Hip Abduction', d:'每侧 10 次', n:'身体成一直线，臀部外侧发力慢速起落；骨盆后翻就降低高度。'},
+    {t:'偏重心臀桥（B-stance）', en:'B-Stance Glute Bridge', d:'每侧 8 次，左脚先做', n:'左脚踩实，右脚轻点辅助；顶端停 2 秒，回程约 3 秒。骨盆明显晃动时改双腿夹毛巾臀桥 10 次。'},
+    {t:'扶墙单腿支撑顶墙', en:'Wall Isometric Single-Leg Press', d:'每侧 20 秒，左脚先做', n:'支撑脚三点踩稳，骨盆保持水平；躯干明显侧倾时指尖扶稳。'}
+  ];
+}
+function coolItems(){
+  return [
+    {t:'慢走', d:'2 分钟', n:'让呼吸慢慢平稳。'},
+    {t:'半跪髋前侧拉伸', d:'每侧 30 秒 × 2 轮', n:'左膝在后时轻收左臀，骨盆朝前。'},
+    {t:'仰卧 4 字拉伸', d:'每侧 30 秒 × 2 轮', n:'脚踝搭在另一侧大腿上，双手把下方大腿轻轻拉近。'},
+    {t:'扶台胸椎延展', d:'1 分钟', n:'双手扶台，臀部往后移，胸口慢慢下沉，保持自然呼吸。'}
+  ];
+}
+function mainSection(name, items){ return {name:name, items:items}; }
+function coolSection(){ return {name:'放松｜约 7 分钟', items:coolItems()}; }
+
+var PLAN = [
+  {id:'d1', nav:'第1天', title:'第 1 天｜A 上肢', groups:'主训 20 组', focus:'高位下拉和划船时，两边手肘同步。', sections:[
+    {name:'热身｜12～15 分钟', note:'左髋仍紧时，可另加坐姿主动髋内旋每侧 8 次、仰卧屈膝单侧外开控制每侧 6 次；骨盆跟着转或腹股沟卡压就停止加大幅度。', items:warmItems()},
+    mainSection('上肢主训｜约 45 分钟', [
+      {t:'高位下拉', en:'Lat Pulldown', d:'4 组 × 12～15 次', n:'手肘向身体两侧下拉，把握把拉向上胸，慢慢送回。'},
+      {t:'坐姿绳索划船', en:'Seated Cable Row', d:'4 组 × 12～15 次', n:'双脚踩稳，握把拉向上腹，躯干角度保持一致。'},
+      {t:'坐姿器械推胸', en:'Chest Press Machine', d:'3 组 × 12～15 次', n:'左右手同时推、同时收。'},
+      {t:'坐姿器械肩推', en:'Shoulder Press Machine', d:'3 组 × 12～15 次', n:'背靠稳，呼气上推，两手尽量同高。'},
+      {t:'反向蝴蝶机飞鸟', en:'Reverse Pec Deck Fly', d:'3 组 × 12～15 次', n:'胸贴靠垫，肘微弯，双臂向两侧打开，回程放慢。'},
+      {t:'分腿站姿单臂绳索前推', en:'Split-Stance Single-Arm Cable Press', d:'3 组 × 每侧 12～15 次', n:'推右手时左脚在前，胸口和腰带扣始终朝前。'}
+    ]),
+    coolSection()
+  ]},
+  {id:'d2', nav:'第2天', title:'第 2 天｜B 核心', groups:'主训 18 组', focus:'绳索从高处斜拉到对侧髋旁，回程放慢。', sections:[
+    {name:'热身｜12～15 分钟', items:warmItems()},
+    mainSection('核心主训｜约 45 分钟', [
+      {t:'仰卧夹毛巾骨盆卷动', en:'Pelvic Curl with Towel', d:'3 组 × 12～15 次', n:'呼气轻卷尾骨，吸气慢慢放回。'},
+      {t:'鸟狗式', en:'Bird Dog', d:'3 组 × 交替共 12～15 次', n:'对侧手脚向远处伸，停 1 秒，骨盆朝向地面。'},
+      {t:'屈膝侧桥抬髋', en:'Kneeling Side Bridge Hip Lift', d:'3 组 × 每侧 12～15 次', n:'肘在肩下，髋抬到肩、髋、膝成一直线再落下。'},
+      {t:'站姿绳索帕洛夫推', en:'Standing Pallof Press', d:'3 组 × 每侧 12～15 次', n:'推出停 1 秒再收回，胸口和骨盆始终朝前。'},
+      {t:'高位绳索伐木', en:'High-to-Low Cable Woodchop', d:'3 组 × 每侧 12～15 次', n:'从肩上方斜拉到对侧髋外侧，胸口跟随转动，慢慢送回。'},
+      {t:'单手提轻哑铃原地踏步', en:'Loaded March', d:'3 组 × 每手持重时交替共 12～15 步', n:'右膝抬起时感受左脚踩稳，左右腰带保持等高。'}
+    ]),
+    coolSection()
+  ]},
+  {id:'d3', nav:'第3天', title:'第 3 天｜C 下肢', groups:'主训 20 组', focus:'单腿臀推时，悬空腿一侧的骨盆保持水平。', sections:[
+    {name:'热身｜12～15 分钟', items:warmItems()},
+    mainSection('下肢主训｜约 45 分钟', [
+      {t:'高脚杯深蹲', en:'Goblet Squat', d:'4 组 × 12～15 次', n:'双手捧一只 5 kg 哑铃贴近胸前，膝盖顺脚尖方向。'},
+      {t:'徒手单腿臀推', en:'Single-Leg Glute Bridge', d:'4 组 × 每侧 12～15 次', n:'左脚先踩地，顶端停 1 秒，骨盆等高后慢慢落下。'},
+      {t:'坐姿腿弯举', en:'Seated Leg Curl', d:'3 组 × 12～15 次', n:'大腿压稳，脚跟向后下方收，慢慢还原。'},
+      {t:'轻哑铃罗马尼亚硬拉', en:'Dumbbell Romanian Deadlift', d:'3 组 × 12～15 次', n:'膝微屈，臀部向后送，哑铃贴腿下移。'},
+      {t:'坐姿髋外展', en:'Seated Hip Abduction', d:'3 组 × 12～15 次', n:'两侧坐骨压稳坐垫，双膝同时向外打开。'},
+      {t:'绳索后撤箭步蹲', en:'Cable Reverse Lunge', d:'3 组 × 每侧 12～15 次', n:'左脚踩稳，右脚向正后方撤一小步；左脚发力站回。'}
+    ]),
+    {name:'单腿臀推提示', note:'如果右侧先掉下来，就缩小上推幅度；仍然晃动时，右脚跟轻点地面辅助，主要靠左脚发力。', items:[]},
+    coolSection()
+  ]},
+  {id:'d4', nav:'第4天', title:'第 4 天｜A 上肢', groups:'主训 20 组', focus:'肩推换成坐姿轻哑铃，观察左右高度。', dayNote:'第 4 项使用靠背坐姿哑铃肩推，选轻哑铃，组数次数不变。', sections:[
+    {name:'热身｜12～15 分钟', items:warmItems()},
+    mainSection('上肢主训｜约 45 分钟', [
+      {t:'高位下拉', en:'Lat Pulldown', d:'4 组 × 12～15 次', n:'先沉肩再拉，两侧同步。'},
+      {t:'坐姿绳索划船', en:'Seated Cable Row', d:'4 组 × 12～15 次', n:'拉向上腹，回程放慢。'},
+      {t:'坐姿器械推胸', en:'Chest Press Machine', d:'3 组 × 12～15 次', n:'左右同时推、同时收。'},
+      {t:'靠背坐姿哑铃肩推', en:'Seated Dumbbell Shoulder Press', d:'3 组 × 12～15 次', n:'选轻哑铃，背靠稳，两手尽量同高。'},
+      {t:'反向蝴蝶机飞鸟', en:'Reverse Pec Deck Fly', d:'3 组 × 12～15 次', n:'肘微弯，不借惯性甩动。'},
+      {t:'分腿站姿单臂绳索前推', en:'Split-Stance Single-Arm Cable Press', d:'3 组 × 每侧 12～15 次', n:'骨盆朝前，推出后稳定一秒。'}
+    ]),
+    coolSection()
+  ]},
+  {id:'d5', nav:'第5天', title:'第 5 天｜B 核心', groups:'主训 18 组', focus:'轻松练，每组取 12 次，减小阻力。', sections:[
+    {name:'热身｜12～15 分钟', items:warmItems()},
+    mainSection('核心主训｜约 45 分钟', [
+      {t:'仰卧夹毛巾骨盆卷动', d:'3 组 × 12 次', n:'动作放慢，呼气卷尾骨。'},
+      {t:'鸟狗式', d:'3 组 × 交替共 12 次', n:'骨盆不跟着旋转。'},
+      {t:'屈膝侧桥抬髋', d:'3 组 × 每侧 12 次', n:'髋部抬到肩髋膝成线。'},
+      {t:'站姿绳索帕洛夫推', d:'3 组 × 每侧 12 次', n:'使用较轻阻力，推出和收回都稳住。'},
+      {t:'高位绳索伐木', d:'3 组 × 每侧 12 次', n:'减小重量，重点是躯干控制。'},
+      {t:'单手提轻哑铃原地踏步', d:'3 组 × 交替共 12 步', n:'左右腰带保持等高。'}
+    ]),
+    coolSection()
+  ]},
+  {id:'d6', nav:'第6天', title:'第 6 天｜C 下肢', groups:'主训 20 组', focus:'绳索后撤箭步蹲时，左脚踩稳，右脚向正后方撤。', sections:[
+    {name:'热身｜12～15 分钟', items:warmItems()},
+    mainSection('下肢主训｜约 45 分钟', [
+      {t:'高脚杯深蹲（5 kg）', d:'4 组 × 12～15 次', n:'重心居中，膝盖顺脚尖。'},
+      {t:'徒手单腿臀推', d:'4 组 × 每侧 12～15 次', n:'顶端停 1 秒，骨盆不旋转。'},
+      {t:'坐姿腿弯举', d:'3 组 × 12～15 次', n:'骨盆贴紧椅面，不抬腰借力。'},
+      {t:'轻哑铃罗马尼亚硬拉', d:'3 组 × 12～15 次', n:'保持腰背中立。'},
+      {t:'坐姿髋外展', d:'3 组 × 12～15 次', n:'慢速打开和回放。'},
+      {t:'绳索后撤箭步蹲', d:'3 组 × 每侧 12～15 次', n:'后撤步不要偏离正后方，前脚发力站回。'}
+    ]),
+    coolSection()
+  ]},
+  {id:'d7', nav:'第7天', title:'第 7 天｜A 上肢', groups:'主训 20 组', focus:'推胸换成上斜俯卧撑，肩和髋一起起落。', dayNote:'第 3 项换成上斜俯卧撑，选择能完成 12～15 次的稳固台面高度。', sections:[
+    {name:'热身｜12～15 分钟', items:warmItems()},
+    mainSection('上肢主训｜约 45 分钟', [
+      {t:'高位下拉', d:'4 组 × 12～15 次', n:'控制回程，不耸肩。'},
+      {t:'坐姿绳索划船', d:'4 组 × 12～15 次', n:'躯干角度保持一致。'},
+      {t:'上斜俯卧撑', en:'Incline Push-Up', d:'3 组 × 12～15 次', n:'双手撑稳固台面，肩髋同步起落。'},
+      {t:'坐姿器械肩推', d:'3 组 × 12～15 次', n:'左右高度尽量一致。'},
+      {t:'反向蝴蝶机飞鸟', d:'3 组 × 12～15 次', n:'回程放慢。'},
+      {t:'分腿站姿单臂绳索前推', d:'3 组 × 每侧 12～15 次', n:'抗伸展，不挺腰。'}
+    ]),
+    coolSection()
+  ]},
+  {id:'d8', nav:'第8天', title:'第 8 天｜B 核心', groups:'主训 18 组', focus:'抗旋转推收回时也能稳住骨盆。', sections:[
+    {name:'热身｜12～15 分钟', items:warmItems()},
+    mainSection('核心主训｜约 45 分钟', [
+      {t:'仰卧夹毛巾骨盆卷动', d:'3 组 × 12～15 次', n:'呼气卷起，吸气逐节放回。'},
+      {t:'鸟狗式', d:'3 组 × 交替共 12～15 次', n:'手脚向远处延伸。'},
+      {t:'屈膝侧桥抬髋', d:'3 组 × 每侧 12～15 次', n:'不塌腰、不耸肩。'},
+      {t:'站姿绳索帕洛夫推', d:'3 组 × 每侧 12～15 次', n:'推出停 1 秒，慢速收回。'},
+      {t:'高位绳索伐木', d:'3 组 × 每侧 12～15 次', n:'旋转来自胸口，不甩手臂。'},
+      {t:'单手提轻哑铃原地踏步', d:'3 组 × 交替共 12～15 步', n:'左脚支撑时骨盆保持水平。'}
+    ]),
+    coolSection()
+  ]},
+  {id:'d9', nav:'第9天', title:'第 9 天｜C 下肢', groups:'主训 20 组', focus:'放慢单腿臀推回程，留意左脚支撑稳定性。', sections:[
+    {name:'热身｜12～15 分钟', items:warmItems()},
+    mainSection('下肢主训｜约 45 分钟', [
+      {t:'高脚杯深蹲（5 kg）', d:'4 组 × 12～15 次', n:'下蹲和起身两侧同步。'},
+      {t:'徒手单腿臀推', d:'4 组 × 每侧 12～15 次', n:'回程放慢，骨盆不往下掉。'},
+      {t:'坐姿腿弯举', d:'3 组 × 12～15 次', n:'左侧一转就降低重量。'},
+      {t:'轻哑铃罗马尼亚硬拉', d:'3 组 × 12～15 次', n:'保持腰背中立。'},
+      {t:'坐姿髋外展', d:'3 组 × 12～15 次', n:'不借惯性弹开。'},
+      {t:'绳索后撤箭步蹲', d:'3 组 × 每侧 12～15 次', n:'站稳后再做下一次。'}
+    ]),
+    coolSection()
+  ]},
+  {id:'d10', nav:'第10天', title:'第 10 天｜D 全身功能性训练', groups:'主训 18 组', focus:'徒手保加利亚蹲每侧 10 次，观察左右稳定性。', dayNote:'第 9 天练过下肢，今天腿举用轻阻力。保加利亚蹲后撤步晃动明显时，第 6 项改做站姿帕洛夫推，组次不变。', feedback:'练完给教练三句反馈：①左脚支撑、右脚后撤时能连续稳住几次；②单腿臀推哪侧更稳、最后几次骨盆能否水平；③左髋前移时腰背是否更容易稳住。', sections:[
+    {name:'热身｜12～15 分钟', items:warmItems()},
+    mainSection('全身功能主训｜约 45 分钟', [
+      {t:'腿举机', en:'Leg Press', d:'3 组 × 12～15 次', n:'轻阻力，双脚均匀踩稳，下降到骨盆仍能贴稳的位置。'},
+      {t:'上斜俯卧撑', en:'Incline Push-Up', d:'3 组 × 12～15 次', n:'肩髋同步推起。'},
+      {t:'扶凳单臂哑铃划船', en:'Supported One-Arm Dumbbell Row', d:'3 组 × 每侧 12～15 次', n:'一手扶稳，把哑铃拉向腰侧，骨盆朝地面。'},
+      {t:'徒手保加利亚蹲', en:'Bodyweight Bulgarian Split Squat', d:'3 组 × 每侧 10 次', n:'左脚先做，可指尖扶架，前脚踩稳后慢慢下蹲。'},
+      {t:'站姿绳索面拉', en:'Cable Face Pull', d:'3 组 × 12～15 次', n:'轻阻力拉向眉眼，两手分向耳侧，肩膀放松。'},
+      {t:'后撤步接帕洛夫推', en:'Step-Back Pallof Press', d:'3 组 × 每侧 12～15 次', n:'先稳住支撑脚再后撤，推出后收手、并步、站稳。'}
+    ]),
+    coolSection()
+  ]}
+];
+
 var state = {}, notes = {};
 try {
   var raw = JSON.parse(localStorage.getItem(KEY) || '{}');
-  state = raw.state || {}; notes = raw.notes || {};
+  state = raw.state || {};
+  notes = raw.notes || {};
 } catch (e) { state = {}; notes = {}; }
+
+function esc(s){
+  return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){
+    return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+  });
+}
 function save(){
   try { localStorage.setItem(KEY, JSON.stringify({state:state, notes:notes})); } catch (e) {}
 }
@@ -187,43 +337,54 @@ function putHook(h){ try { localStorage.setItem(HOOK_KEY, h); } catch (e) {} }
     }
   } catch (e) {}
 })();
+
+function buildChips(){
+  document.getElementById('chips').innerHTML = PLAN.map(function(d, i){
+    return '<button class="chip' + (i === 0 ? ' on' : '') + '" type="button" data-goto="' + d.id + '">' + d.nav + '</button>';
+  }).join('');
+}
 function build(){
   var html = '';
   PLAN.forEach(function(day){
-    html += '<div class=\'day\' data-day=\'' + day.id + '\'>';
-    html += '<div class=\'day-top\'><h2><span>' + day.title + '</span></h2><span class=\'cnt\' data-cnt=\'' + day.id + '\'>0/0</span></div>';
-    html += '<p class=\'tagline\'>' + day.tag + '</p>';
+    html += '<section class="day" id="' + day.id + '" data-day="' + day.id + '">';
+    html += '<div class="day-top"><h2>' + esc(day.title) + '</h2><span class="cnt" data-cnt="' + day.id + '">0/0</span></div>';
+    html += '<p class="tagline">' + esc(day.groups) + '｜' + esc(day.focus) + '</p>';
+    if (day.dayNote) html += '<div class="daynote">' + esc(day.dayNote) + '</div>';
     day.sections.forEach(function(sec, si){
-      html += '<div class=\'sec\'><div class=\'sec-title\'><span>' + sec.name + '</span></div>';
-      sec.items.forEach(function(it, ii){
+      html += '<div class="sec"><div class="sec-title">' + esc(sec.name) + '</div>';
+      if (sec.note) html += '<div class="sec-note">' + esc(sec.note) + '</div>';
+      (sec.items || []).forEach(function(it, ii){
         var key = day.id + '-' + si + '-' + ii;
         var st = state[key] || '';
-        html += '<div class=\'row ' + st + '\' data-key=\'' + key + '\'>';
-        html += '<div class=\'item\'>';
-        html += '<span class=\'cbox\' data-act=\'done\'><svg viewBox=\'0 0 24 24\' fill=\'none\'><path d=\'M4 12.5l5 5L20 6\' stroke=\'#fff\' stroke-width=\'3\' stroke-linecap=\'round\' stroke-linejoin=\'round\'/></svg></span>';
-        html += '<span class=\'txt\' data-act=\'done\'>' + it.t + (it.isNew ? '<span class=\'newtag\'>新</span>' : '') + '<span class=\'note\'>' + it.n + '</span>';
+        html += '<div class="row ' + st + '" data-key="' + key + '">';
+        html += '<div class="item">';
+        html += '<span class="cbox" data-act="done"><svg viewBox="0 0 24 24" fill="none"><path d="M4 12.5l5 5L20 6" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>';
+        html += '<span class="txt" data-act="done"><span class="name-line">' + esc(it.t) + '</span>';
+        if (it.d) html += '<span class="dose">' + esc(it.d) + '</span>';
+        if (it.n) html += '<span class="note">' + esc(it.n) + '</span>';
         if (it.en) {
-          html += '<span class=\'eng\'>' + it.en + '</span>';
-          html += '<button class=\'copy\' data-act=\'copy\' data-copy=\'' + it.t + ' ' + it.en + '\'>复制名称</button>';
+          html += '<span class="eng">' + esc(it.en) + '</span>';
+          html += '<button class="copy" data-act="copy" data-copy="' + esc(it.t + ' ' + it.en) + '">复制名称</button>';
         }
         html += '</span>';
-        html += '<span class=\'xbtn' + (st === 'skip' ? ' on' : '') + '\' data-act=\'skip\'>✕</span>';
+        html += '<span class="xbtn' + (st === 'skip' ? ' on' : '') + '" data-act="skip">✕</span>';
         html += '</div>';
-        html += '<div class=\'inputbox' + (st === 'skip' ? ' show' : '') + '\'><textarea data-note=\'' + key + '\' placeholder=\'写一下原因，例如没有这个器械\'>' + (notes[key] || '') + '</textarea></div>';
+        html += '<div class="inputbox' + (st === 'skip' ? ' show' : '') + '"><textarea data-note="' + key + '" placeholder="写一下原因，例如没有这个器械">' + esc(notes[key] || '') + '</textarea></div>';
         html += '</div>';
       });
       html += '</div>';
     });
-    html += '</div>';
+    if (day.feedback) html += '<div class="feedback">' + esc(day.feedback) + '</div>';
+    html += '</section>';
   });
   document.getElementById('app').innerHTML = html;
 }
 function counts(){
-  var total = 0, done = 0, skip = 0;
+  var total = 0, done = 0, skip = 0, doneDays = 0;
   PLAN.forEach(function(day){
     var t = 0, d = 0;
     day.sections.forEach(function(sec, si){
-      sec.items.forEach(function(it, ii){
+      (sec.items || []).forEach(function(it, ii){
         t++;
         var s = state[day.id + '-' + si + '-' + ii];
         if (s === 'done') d++;
@@ -231,24 +392,26 @@ function counts(){
       });
     });
     total += t; done += d;
-    var el = document.querySelector('[data-cnt=\'' + day.id + '\']');
+    if (t > 0 && d === t) doneDays++;
+    var el = document.querySelector('[data-cnt="' + day.id + '"]');
     if (el) el.textContent = d + '/' + t;
   });
   var pct = total ? Math.round(done / total * 100) : 0;
   document.getElementById('ring').textContent = pct + '%';
   document.getElementById('bar').style.width = pct + '%';
-  return {total:total, done:done, skip:skip};
+  return {total:total, done:done, skip:skip, doneDays:doneDays};
 }
 function buildText(){
-  var lines = ['包子 自训打卡'];
+  var lines = ['包子 10 天自训打卡'];
   PLAN.forEach(function(day){
     var items = [];
     day.sections.forEach(function(sec, si){
-      sec.items.forEach(function(it, ii){
+      (sec.items || []).forEach(function(it, ii){
         var key = day.id + '-' + si + '-' + ii;
         var s = state[key];
-        if (s === 'done') items.push('做到：' + it.t);
-        else if (s === 'skip') items.push('没做：' + it.t + '（' + (notes[key] || '未填原因') + '）');
+        var sectionName = sec.name.split('｜')[0];
+        if (s === 'done') items.push('[' + sectionName + '] 做到：' + it.t + '（' + (it.d || '') + '）');
+        if (s === 'skip') items.push('[' + sectionName + '] 没做：' + it.t + '（' + (notes[key] || '未填原因') + '）');
       });
     });
     if (items.length){
@@ -259,7 +422,7 @@ function buildText(){
   });
   var c = counts();
   lines.push('');
-  lines.push('合计做到 ' + c.done + ' 项，没做 ' + c.skip + ' 项');
+  lines.push('合计做到 ' + c.done + ' 项，没做 ' + c.skip + ' 项，完整完成 ' + c.doneDays + ' 天');
   return lines.join('\n');
 }
 function msg(t){ document.getElementById('syncmsg').textContent = t || ''; }
@@ -274,6 +437,24 @@ function copyText(text){
     } catch (err) { reject(err); }
   });
 }
+document.getElementById('chips').addEventListener('click', function(e){
+  var btn = e.target.closest('[data-goto]');
+  if (!btn) return;
+  document.querySelectorAll('.chip').forEach(function(c){ c.classList.remove('on'); });
+  btn.classList.add('on');
+  var target = document.getElementById(btn.getAttribute('data-goto'));
+  if (target) target.scrollIntoView({behavior:'smooth', block:'start'});
+});
+document.addEventListener('scroll', function(){
+  var current = PLAN[0].id;
+  PLAN.forEach(function(d){
+    var el = document.getElementById(d.id);
+    if (el && el.getBoundingClientRect().top < 150) current = d.id;
+  });
+  document.querySelectorAll('.chip').forEach(function(c){
+    c.classList.toggle('on', c.getAttribute('data-goto') === current);
+  });
+}, {passive:true});
 document.getElementById('app').addEventListener('click', function(e){
   var act = e.target.closest('[data-act]');
   if (!act) return;
@@ -288,16 +469,18 @@ document.getElementById('app').addEventListener('click', function(e){
       btn.classList.add('on'); btn.textContent = '已复制';
       setTimeout(function(){ btn.textContent = '复制名称'; btn.classList.remove('on'); }, 1300);
     }, function(){
-      btn.textContent = '复制失败，长按英文名';
+      btn.textContent = '复制失败，长按名称';
       setTimeout(function(){ btn.textContent = '复制名称'; }, 1600);
     });
     return;
   }
   if (act.getAttribute('data-act') === 'done'){
-    if (state[key] === 'done') { delete state[key]; row.classList.remove('done'); }
-    else {
+    if (state[key] === 'done') {
+      delete state[key]; row.classList.remove('done');
+    } else {
       state[key] = 'done';
-      row.classList.remove('skip'); row.classList.add('done'); x.classList.remove('on'); box.classList.remove('show');
+      row.classList.remove('skip'); row.classList.add('done');
+      x.classList.remove('on'); box.classList.remove('show');
     }
   }
   if (act.getAttribute('data-act') === 'skip'){
@@ -324,9 +507,9 @@ document.getElementById('gen').addEventListener('click', function(){
   out.value = text;
   document.getElementById('summary').classList.add('show');
   out.scrollIntoView({behavior:'smooth', block:'center'});
-  if (navigator.clipboard) { navigator.clipboard.writeText(out.value).then(function(){}, function(){}); }
+  if (navigator.clipboard) navigator.clipboard.writeText(out.value).then(function(){}, function(){});
 });
-function send(hook, text){
+function sendHook(hook, text){
   msg('正在发送…');
   fetch(hook, {
     method:'POST',
@@ -349,16 +532,53 @@ document.getElementById('sync').addEventListener('click', function(){
     }
     putHook(hook);
   }
-  send(hook, buildText());
+  sendHook(hook, buildText());
 });
 document.getElementById('reset').addEventListener('click', function(){
-  if (!confirm('把这次打卡的勾选和备注都清掉？')) return;
+  if (!confirm('把这次 10 天计划的勾选和备注都清掉？')) return;
   state = {}; notes = {}; save(); build(); counts();
   document.getElementById('summary').classList.remove('show');
   msg('');
 });
-build();
-counts();
+async function sha256(text){
+  var data = new TextEncoder().encode(text);
+  var buf = await crypto.subtle.digest('SHA-256', data);
+  return Array.from(new Uint8Array(buf)).map(function(b){ return b.toString(16).padStart(2,'0'); }).join('');
+}
+function bootApp(){
+  buildChips();
+  build();
+  counts();
+}
+(function initAuth(){
+  var gate = document.getElementById('gate');
+  var form = document.getElementById('gateForm');
+  var err = document.getElementById('gateErr');
+  function unlock(){
+    gate.classList.add('hidden');
+    bootApp();
+  }
+  if (localStorage.getItem(AUTH_KEY) === AUTH_HASH){
+    unlock();
+    return;
+  }
+  form.addEventListener('submit', async function(e){
+    e.preventDefault();
+    var pwd = document.getElementById('gatePwd').value || '';
+    err.textContent = '';
+    try {
+      var hash = await sha256(pwd);
+      if (hash === AUTH_HASH){
+        localStorage.setItem(AUTH_KEY, hash);
+        unlock();
+      } else {
+        err.textContent = '密码不正确，请重新输入。';
+      }
+    } catch (err2) {
+      err.textContent = '当前浏览器不支持密码校验，请更换浏览器。';
+    }
+  });
+})();
 </script>
 </body>
 </html>
